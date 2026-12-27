@@ -39,3 +39,9 @@ def validate_range(clip, duration):
         raise ValueError("Each clip must be at least 0.1 seconds and fit inside the source video.")
     return start, end
 
+
+def validate_batch(clips, duration):
+    if not 1 <= len(clips) <= 20:
+        raise ValueError("Choose between 1 and 20 clips.")
+    return [validate_range(clip, duration) for clip in clips]
+
