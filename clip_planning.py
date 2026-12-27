@@ -18,3 +18,14 @@ def parse_timestamp(value):
         total = total * 60 + number
     return total
 
+
+def format_timestamp(seconds):
+    """Format a timestamp to milliseconds."""
+    if not math.isfinite(seconds) or seconds < 0:
+        raise ValueError("Seconds must be finite and non-negative")
+    millis = round(seconds * 1000)
+    hours, millis = divmod(millis, 3600000)
+    minutes, millis = divmod(millis, 60000)
+    secs, millis = divmod(millis, 1000)
+    return f"{hours:02}:{minutes:02}:{secs:02}.{millis:03}"
+
