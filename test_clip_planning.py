@@ -7,3 +7,7 @@ class TestTimestampParsing(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_timestamp("01:60")
 
+class TestTimestampFormatting(unittest.TestCase):
+    def test_carry(self):
+        self.assertEqual(format_timestamp(59.9999), "00:01:00.000")
+
