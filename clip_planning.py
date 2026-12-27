@@ -45,3 +45,9 @@ def validate_batch(clips, duration):
         raise ValueError("Choose between 1 and 20 clips.")
     return [validate_range(clip, duration) for clip in clips]
 
+
+def overlapping_pairs(clips):
+    """Return pairs of original indices whose intervals overlap."""
+    return [(i, j) for i, (a, b) in enumerate(clips)
+            for j, (c, d) in enumerate(clips) if i < j and max(a, c) < min(b, d)]
+
