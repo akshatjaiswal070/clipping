@@ -11,3 +11,9 @@ class TestTimestampFormatting(unittest.TestCase):
     def test_carry(self):
         self.assertEqual(format_timestamp(59.9999), "00:01:00.000")
 
+class TestClipRangeValidation(unittest.TestCase):
+    def test_bounds(self):
+        self.assertEqual(validate_range([0, 1], 2), (0, 1))
+        with self.assertRaises(ValueError):
+            validate_range([1, 3], 2)
+
