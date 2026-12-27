@@ -20,6 +20,7 @@ from uuid import uuid4
 import webbrowser
 
 import publishing
+from clip_planning import validate_batch, wrap_caption
 
 HERE = Path(__file__).resolve().parent
 EXISTING_FFMPEG = Path.home() / "Documents/Codex/2026-11-08/ap/outputs/shortflow/bin/ffmpeg"
@@ -84,7 +85,7 @@ class Clipper:
                 self.update(job_id, status="rendering", current=index)
                 filters = vf + ",setsar=1"
                 if captions[index - 1]:
-                    (folder / "caption.txt").write_text("\n".join(textwrap.fill(line, width=28) for line in captions[index - 1].splitlines()), encoding="utf-8")
+                    (folder / "caption.txt").write_text(wrap_caption(captions[index - 1]), encoding="utf-8")
                     filters += (f",drawtext=textfile=caption.txt:expansion=none:font=sans:"
                                 f"fontsize={width // 22}:fontcolor=white:borderw={width // 360}:"
                                 "x=(w-tw)/2:y=h*0.78-th/2")
@@ -328,14 +329,7 @@ class Handler(BaseHTTPRequestHandler):
         resolution, framing = data["resolution"], data["framing"]
         if resolution not in ("1080", "4k") or framing not in ("crop", "fit"):
             raise ValueError("Choose a supported resolution and framing mode.")
-        if not 1 <= len(data["clips"]) <= 20:
-            raise ValueError("Choose between 1 and 20 clips.")
-        clips = []
-        for clip in data["clips"]:
-            start, end = map(float, clip)
-            if not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end <= duration and end - start >= 0.099):
-                raise ValueError("Each clip must be at least 0.1 seconds and fit inside the source video.")
-            clips.append((start, end))
+        clips = validate_batch(data["clips"], duration)
         captions = data.get("captions", [""] * len(clips))
         if len(captions) != len(clips) or any(not isinstance(text, str) or len(text) > 240 for text in captions):
             raise ValueError("Keep each on-screen caption to 240 characters.")

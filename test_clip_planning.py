@@ -46,3 +46,9 @@ class TestCaptionWrapping(unittest.TestCase):
     def test_wrap(self):
         self.assertEqual(wrap_caption("one two three", 7), "one two\nthree")
 
+class TestExportSizeEstimates(unittest.TestCase):
+    def test_estimate(self):
+        self.assertEqual(estimate_bytes([(0, 8)], 1), 1_000_000)
+        with self.assertRaises(ValueError):
+            estimate_bytes([], -1)
+
