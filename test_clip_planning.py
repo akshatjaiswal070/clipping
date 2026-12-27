@@ -32,3 +32,9 @@ class TestBatchRuntime(unittest.TestCase):
         self.assertEqual(batch_runtime([(1, 3), (4, 7)]), 5)
         self.assertEqual(batch_runtime([]), 0)
 
+class TestEqualClipSplitting(unittest.TestCase):
+    def test_split(self):
+        self.assertEqual(split_range(0, 6, 3), [(0, 2), (2, 4), (4, 6)])
+        with self.assertRaises(ValueError):
+            split_range(0, 6, 0)
+
