@@ -17,3 +17,9 @@ class TestClipRangeValidation(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_range([1, 3], 2)
 
+class TestBatchValidation(unittest.TestCase):
+    def test_empty_batch(self):
+        with self.assertRaises(ValueError):
+            validate_batch([], 10)
+        self.assertEqual(validate_batch([[0, 1]], 10), [(0, 1)])
+
