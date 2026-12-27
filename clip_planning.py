@@ -79,3 +79,9 @@ def wrap_caption(caption, width=28):
         raise ValueError("Caption width must be positive")
     return "\n".join(textwrap.fill(line, width=width) for line in caption.splitlines())
 
+
+def estimate_bytes(clips, bitrate_mbps):
+    if not math.isfinite(bitrate_mbps) or bitrate_mbps < 0:
+        raise ValueError("Bitrate must be finite and non-negative")
+    return round(batch_runtime(clips) * bitrate_mbps * 1_000_000 / 8)
+
