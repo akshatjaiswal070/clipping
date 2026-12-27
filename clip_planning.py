@@ -51,3 +51,7 @@ def overlapping_pairs(clips):
     return [(i, j) for i, (a, b) in enumerate(clips)
             for j, (c, d) in enumerate(clips) if i < j and max(a, c) < min(b, d)]
 
+
+def batch_runtime(clips):
+    return sum(end - start for start, end in clips)
+
