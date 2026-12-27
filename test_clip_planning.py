@@ -42,3 +42,7 @@ class TestIntervalMerging(unittest.TestCase):
     def test_merge(self):
         self.assertEqual(merge_ranges([(3, 5), (0, 2), (1, 4), (8, 9)]), [(0, 5), (8, 9)])
 
+class TestCaptionWrapping(unittest.TestCase):
+    def test_wrap(self):
+        self.assertEqual(wrap_caption("one two three", 7), "one two\nthree")
+
