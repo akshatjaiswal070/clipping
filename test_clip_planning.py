@@ -27,3 +27,8 @@ class TestOverlapDetection(unittest.TestCase):
     def test_touching_ranges(self):
         self.assertEqual(overlapping_pairs([(0, 2), (2, 3), (1, 4)]), [(0, 2), (1, 2)])
 
+class TestBatchRuntime(unittest.TestCase):
+    def test_runtime(self):
+        self.assertEqual(batch_runtime([(1, 3), (4, 7)]), 5)
+        self.assertEqual(batch_runtime([]), 0)
+
