@@ -63,3 +63,13 @@ def split_range(start, end, count):
     return [(start + i * step, end if i == count - 1 else start + (i + 1) * step)
             for i in range(count)]
 
+
+def merge_ranges(clips):
+    merged = []
+    for start, end in sorted(clips):
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    return merged
+
