@@ -29,3 +29,13 @@ def format_timestamp(seconds):
     secs, millis = divmod(millis, 1000)
     return f"{hours:02}:{minutes:02}:{secs:02}.{millis:03}"
 
+
+def validate_range(clip, duration):
+    try:
+        start, end = map(float, clip)
+    except (TypeError, ValueError) as error:
+        raise ValueError("Each clip needs a start and end time.") from error
+    if not (math.isfinite(start) and math.isfinite(end) and 0 <= start < end <= duration and end - start >= 0.099):
+        raise ValueError("Each clip must be at least 0.1 seconds and fit inside the source video.")
+    return start, end
+
