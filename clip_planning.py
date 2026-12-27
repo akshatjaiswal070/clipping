@@ -55,3 +55,11 @@ def overlapping_pairs(clips):
 def batch_runtime(clips):
     return sum(end - start for start, end in clips)
 
+
+def split_range(start, end, count):
+    if not isinstance(count, int) or count < 1 or not 0 <= start < end:
+        raise ValueError("Choose a positive count and valid range")
+    step = (end - start) / count
+    return [(start + i * step, end if i == count - 1 else start + (i + 1) * step)
+            for i in range(count)]
+
