@@ -38,3 +38,7 @@ class TestEqualClipSplitting(unittest.TestCase):
         with self.assertRaises(ValueError):
             split_range(0, 6, 0)
 
+class TestIntervalMerging(unittest.TestCase):
+    def test_merge(self):
+        self.assertEqual(merge_ranges([(3, 5), (0, 2), (1, 4), (8, 9)]), [(0, 5), (8, 9)])
+
