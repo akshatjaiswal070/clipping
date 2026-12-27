@@ -73,3 +73,9 @@ def merge_ranges(clips):
             merged.append((start, end))
     return merged
 
+
+def wrap_caption(caption, width=28):
+    if width < 1:
+        raise ValueError("Caption width must be positive")
+    return "\n".join(textwrap.fill(line, width=width) for line in caption.splitlines())
+
