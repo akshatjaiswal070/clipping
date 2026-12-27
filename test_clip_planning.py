@@ -23,3 +23,7 @@ class TestBatchValidation(unittest.TestCase):
             validate_batch([], 10)
         self.assertEqual(validate_batch([[0, 1]], 10), [(0, 1)])
 
+class TestOverlapDetection(unittest.TestCase):
+    def test_touching_ranges(self):
+        self.assertEqual(overlapping_pairs([(0, 2), (2, 3), (1, 4)]), [(0, 2), (1, 2)])
+
